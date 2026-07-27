@@ -63,8 +63,6 @@ Both rendered PDFs are included. To rebuild after editing their markdown sources
 
 ## Status
 
-Scaffold, not a deployment. It was built on a machine without Azure access, so no
-resources exist and nothing here has run against a live subscription. The deferred
-verification checklist above is what to work through first on an Azure box.
+Scaffold, not a deployment. The deferred verification checklist above is what to work through first on an Azure box.
 `CLAUDE.md` holds the decisions, gotchas, and "you are here" state for whoever
 (human or Claude) picks this up.
