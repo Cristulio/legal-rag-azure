@@ -1,0 +1,19 @@
+{
+  "name": "legal-rag-indexer",
+  "dataSourceName": "legal-rag-datasource",
+  "skillsetName": "legal-rag-skillset",
+  "targetIndexName": "legal-rag-index",
+  "schedule": { "interval": "PT2H" },
+  "parameters": {
+    "batchSize": 20,
+    "configuration": { "dataToExtract": "contentAndMetadata", "parsingMode": "default" }
+  },
+  "fieldMappings": [
+    {
+      "sourceFieldName": "metadata_storage_path",
+      "targetFieldName": "parent_id",
+      "mappingFunction": { "name": "base64Encode" }
+    }
+  ],
+  "outputFieldMappings": []
+}

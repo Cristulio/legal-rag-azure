@@ -1,0 +1,5 @@
+{"query": "What notice period is required for termination for convenience?", "relevant_parent_ids": ["msa-acme-2024"], "jurisdiction": "US"}
+{"query": "Which agreements cap liability at fees paid in the prior 12 months?", "relevant_parent_ids": ["msa-acme-2024", "sow-beta-2023"], "jurisdiction": "US"}
+{"query": "Find the governing law clause for the Beta engagement", "relevant_parent_ids": ["sow-beta-2023"], "jurisdiction": "US-NY"}
+{"query": "Where is the indemnification carve-out for gross negligence?", "relevant_parent_ids": ["msa-acme-2024"], "jurisdiction": "US"}
+{"query": "confidentiality survival period after termination", "relevant_parent_ids": ["nda-gamma-2022", "msa-acme-2024"], "jurisdiction": "US"}

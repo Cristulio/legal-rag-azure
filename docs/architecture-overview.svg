@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#6b7c8a"/>
+    </marker>
+    <marker id="ahl" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#b0bcc6"/>
+    </marker>
+  </defs>
+
+  <!-- zone bands -->
+  <rect x="16"  y="40" width="330" height="424" rx="10" fill="#f4f7fa"/>
+  <rect x="362" y="40" width="220" height="424" rx="10" fill="#eaf0f5"/>
+  <rect x="598" y="40" width="426" height="424" rx="10" fill="#f4f7fa"/>
+  <rect x="16"  y="486" width="1008" height="98" rx="10" fill="#eef0f2"/>
+  <text x="34"  y="64" fill="#8a97a3" font-size="12" font-weight="700" letter-spacing="2">INGEST  ·  INDEX TIME</text>
+  <text x="380" y="64" fill="#8a97a3" font-size="12" font-weight="700" letter-spacing="2">STORE</text>
+  <text x="616" y="64" fill="#8a97a3" font-size="12" font-weight="700" letter-spacing="2">SERVE  ·  QUERY TIME</text>
+  <text x="34"  y="510" fill="#8a97a3" font-size="12" font-weight="700" letter-spacing="2">IDENTITY &amp; MODELS</text>
+
+  <!-- arrows -->
+  <g stroke="#6b7c8a" stroke-width="2" marker-end="url(#ah)" fill="none">
+    <line x1="175" y1="166" x2="175" y2="208"/>            <!-- ADLS -> ingest -->
+    <line x1="312" y1="256" x2="392" y2="222"/>            <!-- ingest -> index -->
+    <line x1="556" y1="212" x2="626" y2="134"/>            <!-- index -> query.py -->
+    <line x1="808" y1="164" x2="808" y2="182"/>            <!-- query -> rerank -->
+    <line x1="808" y1="238" x2="808" y2="256"/>            <!-- rerank -> generate -->
+    <line x1="808" y1="320" x2="808" y2="348"/>            <!-- generate -> answer -->
+  </g>
+  <!-- model + identity feeds (lighter) -->
+  <g stroke="#b0bcc6" stroke-width="2" marker-end="url(#ahl)" fill="none" stroke-dasharray="6 4">
+    <line x1="250" y1="508" x2="180" y2="308"/>            <!-- Foundry -> skillset (embed index) -->
+    <line x1="360" y1="508" x2="452" y2="304"/>            <!-- Foundry -> index vectorizer (embed query) -->
+    <polyline points="905,506 1008,506 1008,128 988,128"/> <!-- Entra -> query.py (token), routed around serve boxes -->
+  </g>
+  <text x="150" y="410" fill="#9aa6b0" font-size="11" text-anchor="middle">embed (index)</text>
+  <text x="470" y="360" fill="#9aa6b0" font-size="11" text-anchor="middle">embed (query)</text>
+  <text x="1000" y="499" fill="#9aa6b0" font-size="11" text-anchor="end">caller token</text>
+  <text x="585" y="180" fill="#9aa6b0" font-size="11" text-anchor="middle">ACL-trimmed</text>
+  <text x="585" y="194" fill="#9aa6b0" font-size="11" text-anchor="middle">results</text>
+
+  <!-- 1 ADLS -->
+  <rect x="40" y="96" width="270" height="70" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.5"/>
+  <circle cx="58" cy="114" r="13" fill="#1f5f8b"/><text x="58" y="119" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text>
+  <text x="84" y="126" fill="#12384f" font-size="14" font-weight="600">ADLS Gen2 storage</text>
+  <text x="84" y="146" fill="#4a5c69" font-size="12">Legal documents + ACLs / RBAC scopes</text>
+
+  <!-- 2 ingest -->
+  <rect x="40" y="210" width="270" height="96" rx="6" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.5"/>
+  <circle cx="58" cy="228" r="13" fill="#1f5f8b"/><text x="58" y="233" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text>
+  <text x="84" y="240" fill="#12384f" font-size="14" font-weight="600">Azure AI Search - ingest</text>
+  <text x="84" y="262" fill="#4a5c69" font-size="12">Indexer + Skillset</text>
+  <text x="84" y="280" fill="#4a5c69" font-size="12">Text Split &#8594; Embed &#8594; index projections</text>
+  <text x="84" y="298" fill="#8a97a3" font-size="11" font-style="italic">ACL fields projected onto every chunk</text>
+
+  <!-- 3 index (emphasized) -->
+  <rect x="392" y="150" width="160" height="160" rx="8" fill="#12384f"/>
+  <circle cx="412" cy="170" r="13" fill="#ffffff"/><text x="412" y="175" text-anchor="middle" fill="#12384f" font-size="13" font-weight="700">3</text>
+  <text x="472" y="196" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Search Index</text>
+  <text x="472" y="224" text-anchor="middle" fill="#cfe0ec" font-size="12.5">vector (1024-d)</text>
+  <text x="472" y="244" text-anchor="middle" fill="#cfe0ec" font-size="12.5">+ BM25 keyword</text>
+  <text x="472" y="264" text-anchor="middle" fill="#cfe0ec" font-size="12.5">+ semantic ranker</text>
+  <text x="472" y="284" text-anchor="middle" fill="#cfe0ec" font-size="12.5">+ permission filter</text>
+
+  <!-- 4 query.py -->
+  <rect x="628" y="96" width="360" height="64" rx="6" fill="#ffffff" stroke="#2a6f9e" stroke-width="1.5"/>
+  <circle cx="646" cy="114" r="13" fill="#2a6f9e"/><text x="646" y="119" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4</text>
+  <text x="672" y="124" fill="#12384f" font-size="14" font-weight="600">query.py</text>
+  <text x="672" y="144" fill="#4a5c69" font-size="12">hybrid (RRF) + semantic ranker + ACL token</text>
+
+  <!-- rerank -->
+  <rect x="628" y="182" width="360" height="54" rx="6" fill="#f2f7fb" stroke="#2a6f9e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="808" y="214" text-anchor="middle" fill="#4a5c69" font-size="12.5">rerank.py - optional second stage</text>
+
+  <!-- 5 generate -->
+  <rect x="628" y="256" width="360" height="64" rx="6" fill="#e7f0f7" stroke="#1f5f8b" stroke-width="1.5"/>
+  <circle cx="646" cy="274" r="13" fill="#1f5f8b"/><text x="646" y="279" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5</text>
+  <text x="672" y="284" fill="#12384f" font-size="14" font-weight="600">generate.py</text>
+  <text x="672" y="304" fill="#4a5c69" font-size="12">Claude claude-opus-5 - grounded, cited</text>
+
+  <!-- answer -->
+  <rect x="690" y="348" width="236" height="52" rx="6" fill="#12384f"/>
+  <text x="808" y="379" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Cited answer to the user</text>
+
+  <!-- Foundry -->
+  <rect x="120" y="508" width="360" height="60" rx="6" fill="#ffffff" stroke="#6b7c8a" stroke-width="1.5"/>
+  <text x="300" y="534" text-anchor="middle" fill="#12384f" font-size="13.5" font-weight="600">Microsoft Foundry - text-embedding-3-large</text>
+  <text x="300" y="553" text-anchor="middle" fill="#4a5c69" font-size="11.5">deployments: embed-index, embed-query</text>
+
+  <!-- Entra -->
+  <rect x="560" y="508" width="360" height="60" rx="6" fill="#ffffff" stroke="#6b7c8a" stroke-width="1.5"/>
+  <text x="740" y="534" text-anchor="middle" fill="#12384f" font-size="13.5" font-weight="600">Microsoft Entra ID</text>
+  <text x="740" y="553" text-anchor="middle" fill="#4a5c69" font-size="11.5">user &amp; group identities · managed identity for services</text>
+</svg>

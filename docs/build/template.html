@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title$</title>
+$for(css)$<link rel="stylesheet" href="$css$">
+$endfor$
+</head>
+<body>
+<header class="doc-header">
+  <div class="eyebrow">Design &amp; runbook</div>
+  <h1 class="doc-title">$title$</h1>
+  $if(subtitle)$<p class="doc-subtitle">$subtitle$</p>$endif$
+  $if(date)$<p class="doc-date">$date$</p>$endif$
+</header>
+<main>
+$body$
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "legal-rag-skillset",
+  "description": "Chunk legal docs (Text Split) then embed with text-embedding-3-large. Chunks + ACL metadata land as one index row each via index projections.",
+  "skills": [
+    {
+      "@odata.type": "#Microsoft.Skills.Text.SplitSkill",
+      "name": "chunk",
+      "description": "Structure-agnostic chunking. Consider a custom Web API skill for clause/section-aware splitting.",
+      "textSplitMode": "pages",
+      "maximumPageLength": 2000,
+      "pageOverlapLength": 200,
+      "unit": "characters",
+      "inputs": [ { "name": "text", "source": "/document/content" } ],
+      "outputs": [ { "name": "textItems", "targetName": "pages" } ]
+    },
+    {
+      "@odata.type": "#Microsoft.Skills.Text.AzureOpenAIEmbeddingSkill",
+      "name": "embed",
+      "description": "text-embedding-3-large. dimensions MUST match index.json content_vector.dimensions. Uses the search service system-managed identity.",
+      "resourceUri": "https://REPLACE-foundry.openai.azure.com",
+      "deploymentId": "embed-index",
+      "modelName": "text-embedding-3-large",
+      "dimensions": 1024,
+      "inputs": [ { "name": "text", "source": "/document/pages/*" } ],
+      "outputs": [ { "name": "embedding", "targetName": "vector" } ]
+    }
+  ],
+  "indexProjections": {
+    "selectors": [
+      {
+        "targetIndexName": "legal-rag-index",
+        "parentKeyFieldName": "parent_id",
+        "sourceContext": "/document/pages/*",
+        "mappings": [
+          { "name": "content", "source": "/document/pages/*" },
+          { "name": "content_vector", "source": "/document/pages/*/vector" },
+          { "name": "title", "source": "/document/title" },
+          { "name": "source_path", "source": "/document/metadata_storage_path" },
+          { "name": "jurisdiction", "source": "/document/jurisdiction" },
+          { "name": "court", "source": "/document/court" },
+          { "name": "matter_id", "source": "/document/matter_id" },
+          { "name": "doc_type", "source": "/document/doc_type" },
+          { "name": "practice_group", "source": "/document/practice_group" },
+          { "name": "effective_date", "source": "/document/effective_date" },
+          { "name": "group_ids", "source": "/document/group_ids" },
+          { "name": "user_ids", "source": "/document/user_ids" },
+          { "name": "rbac_scope", "source": "/document/rbac_scope" }
+        ]
+      }
+    ],
+    "parameters": { "projectionMode": "skipIndexingParentDocuments" }
+  }
+}

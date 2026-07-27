@@ -1,0 +1,59 @@
+{
+  "name": "legal-rag-index",
+  "description": "Chunked legal documents. One row per chunk (index projections). Vector + BM25 + semantic + per-document ACL.",
+  "permissionFilterOption": "enabled",
+  "fields": [
+    { "name": "chunk_id", "type": "Edm.String", "key": true, "filterable": true, "retrievable": true, "searchable": false },
+    { "name": "parent_id", "type": "Edm.String", "filterable": true, "retrievable": true, "facetable": false },
+
+    { "name": "content", "type": "Edm.String", "searchable": true, "retrievable": true, "analyzer": "standard.lucene" },
+    { "name": "content_vector", "type": "Collection(Edm.Single)", "searchable": true, "retrievable": false, "stored": false, "dimensions": 1024, "vectorSearchProfile": "legal-vprofile" },
+
+    { "name": "title", "type": "Edm.String", "searchable": true, "retrievable": true },
+    { "name": "source_path", "type": "Edm.String", "retrievable": true, "filterable": false },
+    { "name": "section", "type": "Edm.String", "searchable": true, "retrievable": true },
+
+    { "name": "jurisdiction", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "court", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "matter_id", "type": "Edm.String", "filterable": true, "retrievable": true },
+    { "name": "doc_type", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "practice_group", "type": "Edm.String", "filterable": true, "facetable": true, "retrievable": true },
+    { "name": "effective_date", "type": "Edm.DateTimeOffset", "filterable": true, "sortable": true, "retrievable": true },
+
+    { "name": "group_ids", "type": "Collection(Edm.String)", "filterable": true, "retrievable": false, "permissionFilter": "groupIds" },
+    { "name": "user_ids", "type": "Collection(Edm.String)", "filterable": true, "retrievable": false, "permissionFilter": "userIds" },
+    { "name": "rbac_scope", "type": "Edm.String", "filterable": true, "retrievable": false, "permissionFilter": "rbacScope" }
+  ],
+  "vectorSearch": {
+    "algorithms": [
+      { "name": "legal-hnsw", "kind": "hnsw", "hnswParameters": { "m": 4, "efConstruction": 400, "efSearch": 500, "metric": "cosine" } }
+    ],
+    "vectorizers": [
+      {
+        "name": "aoai-query-vectorizer",
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://REPLACE-foundry.openai.azure.com",
+          "deploymentId": "embed-query",
+          "modelName": "text-embedding-3-large"
+        }
+      }
+    ],
+    "profiles": [
+      { "name": "legal-vprofile", "algorithm": "legal-hnsw", "vectorizer": "aoai-query-vectorizer" }
+    ]
+  },
+  "semantic": {
+    "defaultConfiguration": "legal-semantic",
+    "configurations": [
+      {
+        "name": "legal-semantic",
+        "prioritizedFields": {
+          "titleField": { "fieldName": "title" },
+          "prioritizedContentFields": [ { "fieldName": "content" } ],
+          "prioritizedKeywordsFields": [ { "fieldName": "section" }, { "fieldName": "doc_type" } ]
+        }
+      }
+    ]
+  }
+}

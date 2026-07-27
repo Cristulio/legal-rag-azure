@@ -1,0 +1,10 @@
+{
+  "name": "legal-rag-datasource",
+  "type": "adlsgen2",
+  "description": "ADLS Gen2 container of legal documents. indexerPermissionOptions captures POSIX ACLs + RBAC scopes natively (2026-05-01-preview).",
+  "credentials": {
+    "connectionString": "ResourceId=/subscriptions/REPLACE-SUB/resourceGroups/REPLACE-RG/providers/Microsoft.Storage/storageAccounts/REPLACE-STORAGE;"
+  },
+  "container": { "name": "legal-docs" },
+  "indexerPermissionOptions": [ "groupIds", "userIds", "rbacScope" ]
+}

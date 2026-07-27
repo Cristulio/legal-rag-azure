@@ -1,0 +1,12 @@
+# Native document-level ACL/RBAC needs a PRERELEASE azure-search-documents.
+# Check the changelog for the current preview that supports permission fields +
+# the x-ms-query-source-authorization query kwarg, then pin it exactly.
+azure-search-documents>=11.6.0b12
+azure-identity>=1.19
+openai>=1.54          # Foundry embeddings (push-model path)
+anthropic>=0.40       # answer synthesis (claude-opus-5)
+python-dotenv>=1.0
+
+# Optional rerankers (uncomment the one you select via RERANKER):
+# voyageai>=0.3
+# cohere>=5.13

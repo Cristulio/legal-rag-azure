@@ -1,0 +1,64 @@
+@page { size: A4 landscape; margin: 12mm 14mm; }
+
+html { font-size: 10pt; }
+body { font-family: "Segoe UI", -apple-system, system-ui, sans-serif; line-height: 1.45; color: #22282e; margin: 0; }
+
+/* title block */
+.doc-header { border-bottom: 3px solid #1f5f8b; padding-bottom: 0.5rem; margin-bottom: 0.55rem; }
+.eyebrow { font-size: 0.66rem; letter-spacing: 0.15em; text-transform: uppercase; color: #6b7c8a; font-weight: 600; margin-bottom: 0.25rem; }
+h1.doc-title { font-size: 1.7rem; line-height: 1.1; margin: 0; color: #12384f; font-weight: 650; letter-spacing: -0.01em; }
+.doc-subtitle { font-size: 1rem; color: #4a5c69; margin: 0.25rem 0 0; font-weight: 400; }
+.doc-date { font-size: 0.78rem; color: #8a97a3; margin: 0.4rem 0 0; }
+
+h2 { font-size: 1.15rem; margin: 0.25rem 0 0.4rem; color: #12384f; font-weight: 650; break-after: avoid; }
+h3 { font-size: 0.98rem; margin: 0.2rem 0 0.5rem; color: #1f5f8b; font-weight: 650; break-after: avoid; }
+p { margin: 0.4rem 0; }
+strong { color: #0d2b3d; font-weight: 650; }
+
+/* each major section starts a fresh landscape page */
+h2 { break-before: page; page-break-before: always; }
+h2:first-of-type { break-before: avoid; page-break-before: avoid; }
+
+.callout { background: #f2f7fb; border-left: 4px solid #1f5f8b; padding: 0.55rem 0.9rem; margin: 0 0 0.6rem; border-radius: 0 4px 4px 0; }
+.callout p { margin: 0; font-size: 0.94rem; }
+.caveat { background: #fbf6ee; border-left: 4px solid #b5761f; padding: 0.65rem 1rem; margin: 1rem 0 0; border-radius: 0 4px 4px 0; }
+.caveat p { margin: 0; font-size: 0.9rem; }
+
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.86em; background: #eef1f4; padding: 0.06em 0.32em; border-radius: 3px; color: #9a3412; white-space: nowrap; }
+
+/* diagram */
+figure { margin: 0; }
+figcaption { text-align: center; font-size: 0.78rem; color: #8a97a3; margin-top: 0.1rem; }
+img { display: block; max-width: 58%; height: auto; margin: 0.2rem auto 0.3rem; }
+
+/* design-defaults stats strip */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-top: 0.5rem; }
+.stat { background: #f4f7fa; border-radius: 6px; padding: 0.65rem 0.8rem; text-align: center; }
+.stat p { margin: 0; }
+.stat p:first-child { color: #12384f; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+.stat p:last-child { font-size: 0.8rem; color: #4a5c69; margin-top: 0.2rem; }
+
+/* numbered legend under the diagram */
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem 1.1rem; margin-top: 0.25rem; }
+.legend p { margin: 0; font-size: 0.82rem; line-height: 1.35; color: #35404a; }
+.legend strong { color: #12384f; }
+
+/* two-column split */
+.split { display: flex; gap: 1.6rem; }
+.half { flex: 1; }
+
+/* what's built layers */
+.layers p { margin: 0 0 0.55rem; padding-left: 0.8rem; border-left: 3px solid #cdd9e2; font-size: 0.9rem; }
+.layers strong { color: #1f5f8b; }
+
+/* flow strip */
+.flow { background: #eef3f7; border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.2rem 0 0.9rem; }
+.flow p { margin: 0; font-size: 0.88rem; color: #12384f; font-weight: 600; letter-spacing: 0.01em; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 0.3rem; }
+.tile { background: #fff; border: 1px solid #dbe3ea; border-top: 3px solid #1f5f8b; border-radius: 6px; padding: 0.7rem 0.85rem; }
+.tile strong { display: block; color: #12384f; font-size: 0.98rem; margin-bottom: 0.25rem; }
+.tile p { margin: 0; font-size: 0.86rem; color: #4a5c69; }
+
+a { color: #1f5f8b; text-decoration: none; }

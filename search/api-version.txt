@@ -1,0 +1,11 @@
+2026-05-01-preview
+
+# Required for native document-level access control:
+#   - datasource   indexerPermissionOptions
+#   - index        permissionFilterOption + field-level "permissionFilter"
+#   - query        x-ms-query-source-authorization request header
+# Use the matching PRERELEASE azure-search-documents SDK (see app/requirements.txt).
+#
+# Non-ACL fallback (GA, e.g. 2024-07-01): drop indexerPermissionOptions,
+# permissionFilterOption, the three permissionFilter fields, and the query token
+# header. Everything else (vector, hybrid, semantic, index projections) is GA.
